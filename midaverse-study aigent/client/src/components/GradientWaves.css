@@ -1,0 +1,91 @@
+.gradient-waves-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, rgb(212 172 87 / 19%), transparent 70%);
+}
+.gradient-waves-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-gradient-waves {
+  position: absolute;
+  z-index: 0;
+  inset: -8% -4%;
+  width: 108%;
+  height: 116%;
+  opacity: .42;
+  pointer-events: none;
+}
+.welcome-row { position: relative; isolation: isolate; }
+.welcome-row > .welcome-copy,
+.welcome-row > .welcome-art-wrap { position: relative; z-index: 1; }
+@media (max-width: 680px) {
+  .hero-gradient-waves { inset: -2% -3%; width: 106%; height: 104%; opacity: .34; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-waves { opacity: .2; }
+}
+
+.hero-gradient-ascii {
+  position: absolute;
+  z-index: 0;
+  inset: -8% -4%;
+  width: 108%;
+  height: 116%;
+  opacity: .42;
+  pointer-events: none;
+}
+.hero-gradient-ascii .gradient-ascii-canvas { pointer-events: none; }
+.hero-ascii-fallback { background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--gold) 42%, transparent), transparent 58%); }
+.hero-effect-controls {
+  position: absolute;
+  z-index: 4;
+  top: -23px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 7px 20px rgba(0,0,0,.08);
+  backdrop-filter: blur(12px);
+}
+.hero-effect-controls > span { padding-inline: 7px 5px; color: var(--muted); font-size: 8px; }
+.hero-effect-controls button {
+  min-height: 25px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 8px;
+  cursor: pointer;
+  transition: color .54s ease, background .54s ease, transform .54s ease;
+}
+.hero-effect-controls button:hover { transform: translateY(-1px); color: var(--gold-deep); }
+.hero-effect-controls button.active { background: var(--gold); color: var(--accent-ink, #101114); font-weight: 800; }
+@media (max-width: 680px) {
+  .hero-gradient-ascii { inset: -2% -3%; width: 106%; height: 104%; opacity: .26; }
+  .hero-effect-controls { top: -19px; right: 4px; }
+  .hero-effect-controls > span { display: none; }
+  .hero-effect-controls button { min-height: 24px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-ascii { opacity: .2; }
+}
+
+.hero-gradient-ascii::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 52%, color-mix(in srgb, var(--gold) 34%, transparent), transparent 61%);
+  content: "";
+  pointer-events: none;
+}

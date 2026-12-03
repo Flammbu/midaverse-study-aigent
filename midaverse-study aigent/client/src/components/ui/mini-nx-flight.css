@@ -1,0 +1,83 @@
+.mini-nx-flight-layer {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.mini-nx-flight-path {
+  --fly-size: 54px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: var(--fly-size);
+  height: var(--fly-size);
+  place-items: center;
+  opacity: 1;
+  will-change: transform;
+  filter: drop-shadow(0 0 12px rgba(190, 145, 43, .6));
+}
+
+.mini-nx-flight-character {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.mini-nx-flight-character .mini-nx-loader-bot {
+  width: 70%;
+  height: 70%;
+}
+
+.mini-nx-flight-path-one {
+  --fly-size: 58px;
+  left: 0;
+  top: 0;
+}
+
+.founder-signatures {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line, #e5e5e5);
+}
+
+.founder-signatures img {
+  display: block;
+  width: 76px;
+  height: 42px;
+  object-fit: contain;
+  opacity: .82;
+  transition: opacity .25s ease, filter .25s ease;
+}
+
+.founder-signatures img:hover { opacity: 1; }
+.app-shell.dark-mode .founder-signatures img { filter: invert(1); }
+
+.sidebar-signatures {
+  width: 100%;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+}
+
+.sidebar-signatures img { width: 72px; height: 42px; }
+
+@media (max-width: 680px) {
+  .mini-nx-flight-path-one { --fly-size: 42px; }
+  .founder-signatures { gap: 5px; padding-inline-start: 7px; }
+  .founder-signatures img { width: 58px; height: 32px; }
+  .sidebar-signatures { gap: 5px; padding: 0; }
+  .sidebar-signatures img { width: 68px; height: 39px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-nx-flight-layer { display: none; }
+  .founder-signatures img { transition: none; }
+}

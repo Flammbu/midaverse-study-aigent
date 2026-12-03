@@ -1,0 +1,94 @@
+/* Student points card and grade-scoped standings. */
+.points-page { display: flex; flex-direction: column; gap: 18px; }
+.points-grade-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.points-grade-picker button { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease; }
+.points-grade-picker button:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold-deep); }
+.points-grade-picker button.points-grade-active { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, var(--surface)); color: var(--gold-deep); font-weight: 800; box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 16%, transparent); }
+.points-grade-picker button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.points-page-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); gap: 16px; align-items: stretch; }
+.student-points-card { position: relative; isolation: isolate; display: flex; min-height: 300px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 24px; border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent); border-radius: 24px; background: radial-gradient(circle at 14% 106%, color-mix(in srgb, var(--gold) 25%, transparent), transparent 42%), linear-gradient(135deg, #191b20 0%, #262323 46%, #11151b 100%); color: #fff; box-shadow: 0 22px 55px #0003, inset 0 1px #ffffff18; }
+.student-points-card-top, .points-card-brand { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.student-points-card-top > svg { color: var(--gold); }
+.points-card-brand { justify-content: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+.points-card-brand > span:last-child { display: grid; gap: 4px; }
+.points-card-brand small { color: #ffffff9b; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+.points-card-brand-mark { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid color-mix(in srgb, var(--gold) 65%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold); font-family: Georgia, serif; font-size: 21px; }
+.points-card-chip { position: relative; z-index: 1; display: grid; width: 43px; height: 32px; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; overflow: hidden; border: 1px solid #e2c991b0; border-radius: 7px; background: linear-gradient(140deg, #e9d8aa, #a9884d); }
+.points-card-chip span { border: 1px solid #624d2d70; }
+.points-card-chip span:nth-child(1) { border-radius: 0 0 7px 0; }
+.points-card-chip span:nth-child(4) { border-radius: 7px 0 0 0; }
+.points-card-balance { position: relative; z-index: 1; display: grid; justify-items: start; gap: 3px; margin-top: auto; margin-bottom: 20px; }
+.points-card-balance > span, .points-card-bottom > div > span { color: #ffffffa5; font-size: 10px; }
+.points-card-balance strong { font-size: clamp(34px, 5vw, 48px); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.points-card-balance small { color: var(--gold); font-size: 10px; }
+.points-card-bottom { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid #ffffff20; }
+.points-card-bottom > div { display: grid; min-width: 0; gap: 6px; }
+.points-card-bottom strong { overflow-wrap: anywhere; font-size: 13px; }
+.points-card-level { text-align: left; }
+.points-card-level strong { font-size: 11px; }
+.points-card-orbit { position: absolute; z-index: -1; width: 220px; height: 220px; border: 1px solid #ffffff0c; border-radius: 50%; pointer-events: none; }
+.points-card-orbit-one { inset: auto auto -126px -48px; }
+.points-card-orbit-two { inset: auto auto -154px -19px; }
+.points-page-summary { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.points-summary-card { display: flex; min-height: 88px; align-items: center; gap: 13px; padding: 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 10px 27px #00000008; }
+.points-summary-icon { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--gold) 11%, var(--surface)); color: var(--gold-deep); }
+.points-summary-card > div { display: grid; min-width: 0; gap: 4px; }
+.points-summary-card > div > span, .points-summary-card small { color: var(--muted); font-size: 10px; }
+.points-summary-card strong { overflow-wrap: anywhere; color: var(--ink); font-size: 16px; }
+.points-ranking-note { display: flex; align-items: flex-start; gap: 11px; padding: 15px; border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line)); border-radius: 15px; background: color-mix(in srgb, var(--gold) 7%, var(--surface)); color: var(--gold-deep); }
+.points-ranking-note > svg { flex: 0 0 auto; margin-top: 2px; }
+.points-ranking-note strong { color: var(--ink); font-size: 12px; }
+.points-ranking-note p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+.points-open-tracker { align-self: flex-start; min-height: 42px; }
+@media (max-width: 760px) { .points-page { gap: 14px; } .points-grade-picker { gap: 7px; } .points-grade-picker button { min-height: 42px; padding-inline: 11px; font-size: 10px; } .points-page-layout { grid-template-columns: 1fr; } .student-points-card { min-height: 260px; padding: 20px; border-radius: 19px; } .points-page-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .points-summary-card { min-height: 120px; align-items: flex-start; flex-direction: column; gap: 8px; padding: 11px; } .points-summary-card strong { font-size: 13px; } .points-summary-card small, .points-summary-card > div > span { font-size: 9px; } }
+@media (max-width: 460px) { .points-page-summary { grid-template-columns: 1fr; } .points-summary-card { min-height: 78px; align-items: center; flex-direction: row; padding: 12px; } .points-summary-card > div { gap: 3px; } .points-card-bottom strong { font-size: 11px; } .points-card-level strong { font-size: 9px; } .points-ranking-note p { font-size: 10px; } }
+
+
+.points-account-grade { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); border-radius: 999px; background: color-mix(in srgb, var(--gold) 8%, var(--surface)); color: var(--gold-deep); font-size: 11px; font-weight: 700; }
+.points-card-details-button { position: relative; z-index: 1; display: inline-flex; min-height: 36px; align-items: center; gap: 7px; align-self: flex-start; margin-top: 12px; padding: 0 11px; border: 1px solid #ffffff50; border-radius: 10px; background: #ffffff12; color: #fff; font: inherit; font-size: 10px; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.points-card-details-button:hover { transform: translateY(-2px); background: #ffffff22; }
+.points-card-details-button:focus-visible, .points-row-details-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.points-leaderboard { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 12px 32px #00000008; }
+.points-leaderboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.points-leaderboard-heading > svg { color: var(--gold-deep); }
+.points-leaderboard-heading .eyebrow { margin: 0 0 4px; }
+.points-leaderboard-heading h2 { margin: 0; color: var(--ink); font-size: 19px; }
+.points-leaderboard-privacy { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.points-leaderboard-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.points-leaderboard-list li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--surface) 92%, var(--gold) 8%); }
+.points-leaderboard-list li.points-leaderboard-self { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 10%, var(--surface)); }
+.points-rank-number { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--gold) 15%, var(--surface)); color: var(--gold-deep); font-size: 12px; font-weight: 800; }
+.points-leaderboard-name { display: grid; min-width: 0; gap: 3px; }
+.points-leaderboard-name strong { overflow-wrap: anywhere; color: var(--ink); font-size: 12px; }
+.points-leaderboard-name small { color: var(--muted); font-size: 10px; }
+.points-row-details-button { min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; font-size: 10px; cursor: pointer; }
+.points-row-details-button:hover { border-color: var(--gold); color: var(--gold-deep); }
+.points-leaderboard-empty { display: grid; justify-items: start; gap: 8px; padding: 16px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+.points-leaderboard-empty p { margin: 0; }
+.points-leaderboard-empty small { font-size: 10px; }
+.points-current-standing { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: 11px; }
+.points-current-standing span { color: var(--muted); }
+.points-details-modal { width: min(540px, 100%); }
+.points-details-modal h2 { margin: 8px 0 18px; overflow-wrap: anywhere; }
+.points-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.points-detail-grid > div { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.points-detail-grid dt { color: var(--muted); font-size: 10px; }
+.points-detail-grid dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 13px; font-weight: 700; }
+.points-details-privacy { margin: 14px 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.points-details-close { min-height: 40px; }
+@media (max-width: 520px) { .points-leaderboard { padding: 13px; border-radius: 16px; } .points-leaderboard-list li { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 7px; padding: 8px; } .points-row-details-button { padding-inline: 7px; font-size: 9px; } .points-detail-grid { grid-template-columns: 1fr; } .points-current-standing { flex-direction: column; } }
+
+.points-leaderboard-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--surface) 92%, var(--gold) 8%); }
+.points-leaderboard-search { display: flex; min-width: min(100%, 250px); min-height: 40px; flex: 1 1 260px; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); }
+.points-leaderboard-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 12px; }
+.points-leaderboard-search input::placeholder { color: var(--muted); }
+.points-leaderboard-search button { flex: 0 0 auto; border: 0; background: transparent; color: var(--gold-deep); font: inherit; font-size: 10px; cursor: pointer; }
+.points-leaderboard-search button:disabled { opacity: .45; cursor: default; }
+.points-leaderboard-sort { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+.points-leaderboard-sort select { min-height: 40px; max-width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 11px; }
+.points-leaderboard-count { margin-inline-start: auto; color: var(--muted); font-size: 10px; }
+.points-leaderboard-refresh { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--gold-deep); font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; transition: border-color .2s ease, transform .2s ease, opacity .2s ease; }
+.points-leaderboard-refresh:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--gold); }
+.points-leaderboard-refresh:disabled { opacity: .55; cursor: wait; }
+.points-leaderboard-controls :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 520px) { .points-leaderboard-controls { align-items: stretch; } .points-leaderboard-sort { justify-content: space-between; } .points-leaderboard-sort select { flex: 1; } .points-leaderboard-count { margin-inline-start: 0; } }

@@ -1,0 +1,110 @@
+/* From Uiverse.io by sanjanaare_1029 - https://uiverse.io/sanjanaare_1029/horrible-fly-78
+ * MIT License, Copyright (c) sanjanaare_1029 (Sanjana Arefin Nisa)
+ */
+.mini-nx-loader {
+  --mini-nx-size: 72px;
+  width: var(--mini-nx-size);
+  height: var(--mini-nx-size);
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: visible;
+  border: 1px solid #252525;
+  border-radius: calc(var(--mini-nx-size) * .22);
+  background: #090909;
+  font-family: Arial, sans-serif;
+  vertical-align: middle;
+}
+
+.mini-nx-loader-bot {
+  width: 69.45%;
+  height: 69.45%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-origin: center;
+  animation: mini-nx-idle 2.2s ease-in-out infinite;
+}
+
+.mini-nx-loader-ring {
+  width: 116%;
+  height: 116%;
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  background: conic-gradient(#62440d 0%, #8a641d 14%, #c29839 29%, #e8c565 42%, #fff7d9 50%, #e8c565 58%, #c29839 72%, #8a641d 86%, #62440d 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 4px rgba(167,119,29,.24)) drop-shadow(0 0 7px rgba(255,244,205,.28));
+  animation: mini-nx-ring-spin 3.8s linear infinite, mini-nx-gold-cycle 4.8s ease-in-out infinite;
+  transition: filter .3s ease;
+}
+
+.mini-nx-loader-body {
+  width: 76%;
+  height: 76%;
+  position: relative;
+  z-index: 2;
+  background: radial-gradient(circle at 30% 25%, #fff 0%, #fff 52%, #f3f3f3 80%, #ddd 100%);
+  border-radius: 46% 54% 51% 49% / 50% 43% 57% 50%;
+  box-shadow: inset -2px -3px 5px rgba(0,0,0,.08), inset 3px 3px 6px rgba(255,255,255,.9), 0 3px 8px rgba(255,255,255,.05);
+  animation: mini-nx-body-morph 1.7s ease-in-out infinite;
+}
+
+.mini-nx-loader-body::before {
+  content: "";
+  position: absolute;
+  top: 13%;
+  left: 21%;
+  width: 29%;
+  height: 13%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  transform: rotate(-18deg);
+  filter: blur(.4px);
+}
+
+.mini-nx-loader-eyes { position: absolute; inset: 0; z-index: 5; }
+.mini-nx-loader-eye {
+  width: 18%;
+  height: 34%;
+  position: absolute;
+  border-radius: 50%;
+  background: #030303;
+  box-shadow: inset 1px 1px 1px rgba(255,255,255,.1);
+}
+.mini-nx-loader-eye-left { left: 29%; top: 32%; }
+.mini-nx-loader-eye-right { left: 58%; top: 29%; }
+.mini-nx-loader-eye::after {
+  content: "";
+  width: 29%;
+  height: 16%;
+  position: absolute;
+  left: 29%;
+  top: 15%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@keyframes mini-nx-ring-spin { to { transform: rotate(360deg); } }
+@keyframes mini-nx-gold-cycle {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(105,72,12,.35)) drop-shadow(0 0 6px rgba(153,111,25,.2)); }
+  50% { filter: drop-shadow(0 0 5px rgba(210,170,70,.45)) drop-shadow(0 0 12px rgba(255,248,223,.62)); }
+}
+@keyframes mini-nx-idle {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1,1); }
+  25% { transform: translateY(-1px) rotate(-1.5deg) scale(1.03,.97); }
+  50% { transform: translateY(1px) rotate(1.5deg) scale(.97,1.03); }
+  75% { transform: translateY(-1px) rotate(-1deg) scale(1.02,.98); }
+}
+@keyframes mini-nx-body-morph {
+  0%, 100% { border-radius: 46% 54% 51% 49% / 50% 43% 57% 50%; }
+  25% { border-radius: 52% 48% 46% 54% / 43% 55% 45% 57%; }
+  50% { border-radius: 48% 52% 55% 45% / 55% 45% 55% 45%; }
+  75% { border-radius: 43% 57% 48% 52% / 48% 57% 43% 52%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-nx-loader-bot, .mini-nx-loader-ring, .mini-nx-loader-body { animation: none; }
+}
